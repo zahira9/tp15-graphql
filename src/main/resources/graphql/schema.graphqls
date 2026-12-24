@@ -1,0 +1,26 @@
+# TP 15 - schema GraphQL
+#
+# Le type "Query" est le point d'entree des lectures.
+# "Livre.auteur" est resolu a la demande : s'il n'est pas demande, la
+# resolution n'a pas lieu (contrairement a une API REST qui renvoie tout).
+
+type Query {
+    livres: [Livre!]!
+    livre(id: ID!): Livre
+    auteurs: [Auteur!]!
+    livresApres(annee: Int!): [Livre!]!
+}
+
+type Livre {
+    id: ID!
+    titre: String!
+    annee: Int!
+    auteur: Auteur
+}
+
+type Auteur {
+    id: ID!
+    nom: String!
+    pays: String
+    livres: [Livre!]!
+}
